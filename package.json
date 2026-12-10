@@ -1,0 +1,12 @@
+{
+  "name": "growth-and-harmony-lactation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Growth and Harmony Lactation (Rachel Freund, MD, IBCLC)",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "resend": "^4.0.1"
+  }
+}

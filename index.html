@@ -35,14 +35,8 @@
           <p class="credential">Rachel Freund, MD, IBCLC</p>
           <a class="btn-pill" href="#contact">Schedule a visit</a>
         </div>
-        <div class="hero-photo" role="img" aria-label="Placeholder for a photo of a parent and baby">
-          <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="110" cy="92" r="34" stroke="currentColor" stroke-width="2.5"/>
-            <path d="M58 190c6-38 28-58 52-58s46 20 52 58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="150" cy="150" r="16" stroke="currentColor" stroke-width="2.5"/>
-            <path d="M136 166c-4 10-4 18 2 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-          <span>Photo placeholder</span>
+        <div class="hero-photo">
+          <img src="assets/hero-photo.png" alt="A mother holding her baby" width="1248" height="832">
         </div>
       </div>
     </div>
@@ -67,7 +61,7 @@
           <li>Other breastfeeding conditions</li>
         </ul>
       </div>
-      <div class="about-block">
+      <div class="about-block" id="about">
         <h2>About</h2>
         <img class="about-photo" src="assets/rachel-freund.jpg" alt="Rachel Freund, MD, IBCLC" width="203" height="254">
         <p>Meet Dr. Rachel Freund&nbsp;&mdash;</p>
@@ -100,26 +94,26 @@
         <div class="field-row">
           <div class="field">
             <label for="firstName">First name *</label>
-            <input id="firstName" name="firstName" type="text" required>
+            <input id="firstName" name="firstName" type="text" autocomplete="given-name" required>
           </div>
           <div class="field">
             <label for="lastName">Last name *</label>
-            <input id="lastName" name="lastName" type="text" required>
+            <input id="lastName" name="lastName" type="text" autocomplete="family-name" required>
           </div>
         </div>
         <div class="field">
           <label for="email">Email address *</label>
-          <input id="email" name="email" type="email" required>
+          <input id="email" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
           <label for="phone">Phone number</label>
-          <input id="phone" name="phone" type="tel">
+          <input id="phone" name="phone" type="tel" autocomplete="tel">
         </div>
         <div class="field">
           <label for="message">Message *</label>
           <textarea id="message" name="message" rows="5" required placeholder="How can we help you? (Please avoid sharing detailed medical history here — we'll follow up to schedule a private visit.)"></textarea>
         </div>
-        <button type="submit" class="btn-pill btn-submit">Send message</button>
+        <button type="submit" class="btn-pill btn-pill--invert btn-submit">Send message</button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
 

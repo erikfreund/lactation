@@ -105,9 +105,10 @@
             <input id="lastName" name="lastName" type="text" autocomplete="family-name" required>
           </div>
         </div>
-        <div class="field">
+        <div class="field field--email">
           <label for="email">Email address *</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <span id="email-error" class="field-error" hidden>Please enter a valid email address.</span>
         </div>
         <div class="field">
           <label for="phone">Phone number</label>

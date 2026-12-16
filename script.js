@@ -1,6 +1,28 @@
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');
 const phone = document.getElementById('phone');
+const email = document.getElementById('email');
+const emailError = document.getElementById('email-error');
+
+// Very basic check: something@something.tld, no spaces.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function setEmailError(show) {
+  emailError.hidden = !show;
+  if (show) email.setAttribute('aria-invalid', 'true');
+  else email.removeAttribute('aria-invalid');
+}
+
+// Validate when leaving the field (empty is left to the required check on submit).
+email.addEventListener('blur', () => {
+  const v = email.value.trim();
+  setEmailError(v !== '' && !EMAIL_RE.test(v));
+});
+
+// Clear the message as soon as the address becomes valid.
+email.addEventListener('input', () => {
+  if (!emailError.hidden && EMAIL_RE.test(email.value.trim())) setEmailError(false);
+});
 
 // Format US/Canada numbers as (111) 111-1111 while typing.
 function formatPhone(digits) {
@@ -40,6 +62,11 @@ phone.addEventListener('input', () => {
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!EMAIL_RE.test(email.value.trim())) {
+    setEmailError(true);
+    email.focus();
+    return;
+  }
   status.textContent = 'Sending…';
   status.dataset.state = '';
 

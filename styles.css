@@ -248,7 +248,7 @@ nav a:hover{ color: var(--text-light); }
   margin-top: 28px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 24px;
 }
 .field-row{
   display: grid;
@@ -278,6 +278,21 @@ nav a:hover{ color: var(--text-light); }
   outline: none;
   box-shadow: inset 0 0 0 1px var(--ivory);
 }
+
+/* Inline validation message. Absolutely positioned inside the gap between
+   fields so showing/hiding it never moves anything. */
+.field--email{ position: relative; }
+.field-error{
+  position: absolute;
+  left: 2px;
+  top: 100%;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: #f0b4ad;
+}
+.field-error[hidden]{ display: none; }
+.field input[aria-invalid="true"]{ box-shadow: inset 0 0 0 1px #f0b4ad; }
 
 /* Prevent the browser's native autofill highlight (most noticeable on
    email/tel, which browsers confidently match against saved contact info)

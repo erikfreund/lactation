@@ -37,14 +37,18 @@ export default async function handler(req, res) {
   const from = process.env.CONTACT_FROM;
 
   if (!apiKey || !from) {
-    console.error('Contact form is missing RESEND_API_KEY or CONTACT_FROM env vars');
+    console.error('Contact form config missing:', {
+      RESEND_API_KEY: Boolean(apiKey),
+      CONTACT_FROM: Boolean(from)
+    });
     return res.status(500).json({ error: 'Email is not configured yet' });
   }
 
   const resend = new Resend(apiKey);
 
   try {
-    await resend.emails.send({
+    // The Resend SDK does not throw on API errors; it returns { data, error }.
+    const { data, error } = await resend.emails.send({
       from,
       to,
       reply_to: email,
@@ -58,6 +62,12 @@ export default async function handler(req, res) {
       `
     });
 
+    if (error) {
+      console.error('Resend rejected the message:', error.name, error.statusCode, error.message);
+      return res.status(502).json({ error: 'Failed to send message' });
+    }
+
+    console.log('Contact message sent, Resend id:', data && data.id);
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('Resend send failed:', err);

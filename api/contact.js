@@ -51,7 +51,7 @@ export default async function handler(req, res) {
     const { data, error } = await resend.emails.send({
       from,
       to,
-      reply_to: email,
+      replyTo: email,
       subject: `New website inquiry — ${firstName} ${lastName}`,
       html: `
         <p><strong>Name:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)}</p>
